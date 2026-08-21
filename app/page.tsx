@@ -27,6 +27,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 
 type Locale = "pt" | "en";
+type FormStatus = "idle" | "sending" | "success" | "error";
 
 const profile = {
   email: "xgusta.dev@gmail.com",
@@ -159,6 +160,9 @@ const copy = {
       subject: "Assunto",
       message: "Mensagem",
       submit: "Enviar",
+      sending: "Enviando...",
+      success: "Mensagem enviada! Obrigado pelo contato.",
+      error: "Não consegui enviar agora. Tente novamente ou mande direto por e-mail.",
       location: "Localização",
       linkedin: "LinkedIn",
       github: "GitHub",
@@ -288,6 +292,9 @@ const copy = {
       subject: "Subject",
       message: "Message",
       submit: "Send",
+      sending: "Sending...",
+      success: "Message sent! Thanks for reaching out.",
+      error: "I could not send it right now. Please try again or email me directly.",
       location: "Location",
       linkedin: "LinkedIn",
       github: "GitHub",
@@ -323,6 +330,8 @@ const serviceIcons = [Laptop, Palette, Server] as const;
 const navOrder = ["home", "about", "resume", "work", "services", "contact"] as const;
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const contactEndpoint = `https://formsubmit.co/ajax/${profile.email}`;
+const contactFallbackEndpoint = `https://formsubmit.co/${profile.email}`;
 
 function assetPath(path: `/${string}`) {
   return `${basePath}${path}`;
@@ -331,6 +340,7 @@ function assetPath(path: `/${string}`) {
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("pt");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const t = copy[locale];
   const assetStyles: CSSProperties = {
     "--logo-image": `url("${assetPath("/gs-favicon-circular.png")}")`,
@@ -343,15 +353,44 @@ export default function Home() {
     document.documentElement.lang = nextLocale === "pt" ? "pt-BR" : "en";
   }
 
-  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") || "");
-    const from = String(formData.get("email") || "");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const subject = String(formData.get("subject") || "Portfolio");
-    const message = String(formData.get("message") || "");
-    const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    formData.set("_subject", `Novo contato pelo portfolio: ${subject}`);
+    formData.set("_template", "table");
+    formData.set("_captcha", "false");
+    formData.set("_next", `${profile.website}#contact`);
+
+    const body = new URLSearchParams();
+    formData.forEach((value, key) => {
+      if (typeof value === "string") {
+        body.append(key, value);
+      }
+    });
+
+    setFormStatus("sending");
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body
+      });
+
+      if (!response.ok) {
+        throw new Error("Contact request failed");
+      }
+
+      form.reset();
+      setFormStatus("success");
+    } catch {
+      setFormStatus("error");
+    }
   }
 
   return (
@@ -604,25 +643,47 @@ export default function Home() {
         </div>
 
         {profile.email ? (
-          <form className="contact-form" onSubmit={handleContactSubmit}>
+          <form
+            className="contact-form"
+            action={contactFallbackEndpoint}
+            method="POST"
+            onSubmit={handleContactSubmit}
+          >
+            <input type="hidden" name="_subject" value="Novo contato pelo portfolio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value={`${profile.website}#contact`} />
+            <input
+              type="text"
+              name="_honey"
+              className="honeypot"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <label>
               <span>{t.contact.name}</span>
-              <input name="name" type="text" required />
+              <input name="name" type="text" required onChange={() => setFormStatus("idle")} />
             </label>
             <label>
               <span>{t.contact.email}</span>
-              <input name="email" type="email" required />
+              <input name="email" type="email" required onChange={() => setFormStatus("idle")} />
             </label>
             <label>
               <span>{t.contact.subject}</span>
-              <input name="subject" type="text" required />
+              <input name="subject" type="text" required onChange={() => setFormStatus("idle")} />
             </label>
             <label className="full">
               <span>{t.contact.message}</span>
-              <textarea name="message" rows={6} required />
+              <textarea name="message" rows={6} required onChange={() => setFormStatus("idle")} />
             </label>
-            <button className="button button-solid submit-button" type="submit">
-              {t.contact.submit}
+            {formStatus !== "idle" ? (
+              <p className={`form-status ${formStatus === "error" ? "error" : ""}`} role="status" aria-live="polite">
+                {t.contact[formStatus]}
+              </p>
+            ) : null}
+            <button className="button button-solid submit-button" type="submit" disabled={formStatus === "sending"}>
+              {formStatus === "sending" ? t.contact.sending : t.contact.submit}
               <Send aria-hidden="true" />
             </button>
           </form>
