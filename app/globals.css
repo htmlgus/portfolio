@@ -646,7 +646,8 @@ svg {
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
   gap: 28px;
 }
 
@@ -659,68 +660,22 @@ svg {
 }
 
 .work-card {
-  padding: 0 0 30px;
+  padding: 0 0 34px;
 }
 
 .work-preview {
   position: relative;
-  display: grid;
-  height: 210px;
-  padding: 24px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--ink), var(--cyan-2));
+  background: #f7efe2;
 }
 
-.work-preview::before,
-.work-preview::after {
-  position: absolute;
-  content: "";
-}
-
-.work-preview::before {
-  inset: 22px 22px auto;
-  height: 32px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.work-preview::after {
-  right: 24px;
-  bottom: 24px;
-  width: 118px;
-  height: 80px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.work-preview span {
-  position: relative;
-  z-index: 1;
+.work-preview img {
   display: block;
-  width: 72%;
-  height: 10px;
-  margin-top: 74px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-}
-
-.work-preview span + span {
-  width: 52%;
-  margin-top: 14px;
-  background: rgba(255, 255, 255, 0.44);
-}
-
-.work-preview span + span + span {
-  width: 36%;
-  background: var(--gold);
-}
-
-.preview-2 {
-  background: linear-gradient(135deg, #102a43, var(--coral));
-}
-
-.preview-3 {
-  background: linear-gradient(135deg, #16281d, var(--green));
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .work-type {
@@ -973,7 +928,6 @@ svg {
 @media (max-width: 900px) {
   .about-grid,
   .timeline-layout,
-  .work-grid,
   .section-dark .service-grid,
   .contact-info {
     grid-template-columns: repeat(2, minmax(0, 1fr));

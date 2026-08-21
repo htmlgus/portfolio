@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowUp,
@@ -118,26 +119,18 @@ const copy = {
     },
     work: {
       kicker: "Portfolio",
-      title: "Alguns projetos que posso apresentar",
-      lead: "Projetos públicos recentes e estudos disponíveis no GitHub.",
+      title: "Projeto em destaque",
+      lead: "Uma experiência web publicada para apresentar, vender e acompanhar a restauração de memórias familiares.",
       items: [
         {
-          title: "Elimu Landing",
-          type: "TypeScript",
-          text: "Landing page construída com foco em apresentação clara, componentes modernos e boa leitura visual.",
-          link: "https://github.com/htmlgus/elimu-landing"
-        },
-        {
-          title: "Caju Landing Page",
-          type: "TypeScript",
-          text: "Experimento de landing page responsiva, explorando estrutura front-end e polimento visual.",
-          link: "https://github.com/htmlgus/cajunewlp"
-        },
-        {
-          title: "Search Address",
-          type: "HTML",
-          text: "Projeto que consulta o endereço automaticamente a partir do CEP informado pelo usuário.",
-          link: "https://github.com/htmlgus/search_address"
+          title: "Tempo Restaurado",
+          type: "Aplicação Web",
+          text:
+            "Plataforma para restaurar, colorizar e animar fotos antigas, com apresentação de pacotes, fluxo de envio pelo celular e entrega digital para famílias.",
+          link: "https://tempo-restaurado.vercel.app/",
+          image: "/tempo-restaurado-preview.png",
+          imageAlt: "Tela inicial do projeto Tempo Restaurado",
+          action: "Acessar projeto"
         }
       ]
     },
@@ -255,26 +248,18 @@ const copy = {
     },
     work: {
       kicker: "Portfolio",
-      title: "A few projects I can showcase",
-      lead: "Recent public projects and studies available on GitHub.",
+      title: "Featured project",
+      lead: "A published web experience for presenting, selling and tracking restored family memories.",
       items: [
         {
-          title: "Elimu Landing",
-          type: "TypeScript",
-          text: "Landing page focused on clear presentation, modern components and polished visual rhythm.",
-          link: "https://github.com/htmlgus/elimu-landing"
-        },
-        {
-          title: "Caju Landing Page",
-          type: "TypeScript",
-          text: "Responsive landing page experiment exploring front-end structure and visual refinement.",
-          link: "https://github.com/htmlgus/cajunewlp"
-        },
-        {
-          title: "Search Address",
-          type: "HTML",
-          text: "Project that automatically fetches an address after the user enters a ZIP code.",
-          link: "https://github.com/htmlgus/search_address"
+          title: "Tempo Restaurado",
+          type: "Web Application",
+          text:
+            "A platform for restoring, colorizing and animating old photos, with package presentation, mobile photo submission and digital delivery for families.",
+          link: "https://tempo-restaurado.vercel.app/",
+          image: "/tempo-restaurado-preview.png",
+          imageAlt: "Homepage of the Tempo Restaurado project",
+          action: "Open project"
         }
       ]
     },
@@ -564,18 +549,16 @@ export default function Home() {
         </div>
 
         <div className="work-grid">
-          {t.work.items.map((item, index) => (
+          {t.work.items.map((item) => (
             <article className="work-card" key={item.title}>
-              <div className={`work-preview preview-${index + 1}`} aria-hidden="true">
-                <span />
-                <span />
-                <span />
+              <div className="work-preview">
+                <Image src={assetPath(item.image)} alt={item.imageAlt} fill sizes="(max-width: 900px) 100vw, 760px" />
               </div>
               <p className="work-type">{item.type}</p>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               <a className="work-link" href={item.link} target="_blank" rel="noreferrer">
-                GitHub
+                {item.action}
                 <ExternalLink aria-hidden="true" />
               </a>
             </article>
