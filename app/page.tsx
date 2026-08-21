@@ -30,7 +30,7 @@ type Locale = "pt" | "en";
 const profile = {
   email: "xgusta.dev@gmail.com",
   location: "Pelotas, RS - Brasil",
-  github: "https://github.com/xgustavosz",
+  github: "https://github.com/htmlgus",
   linkedin: "https://www.linkedin.com/in/xgustavosz/",
   website: "https://gsdev-portfolio.vercel.app/",
   company: "Brainny Smart Solutions",
@@ -125,19 +125,19 @@ const copy = {
           title: "Elimu Landing",
           type: "TypeScript",
           text: "Landing page construída com foco em apresentação clara, componentes modernos e boa leitura visual.",
-          link: "https://github.com/xgustavosz/elimu-landing"
+          link: "https://github.com/htmlgus/elimu-landing"
         },
         {
           title: "Caju Landing Page",
           type: "TypeScript",
           text: "Experimento de landing page responsiva, explorando estrutura front-end e polimento visual.",
-          link: "https://github.com/xgustavosz/cajunewlp"
+          link: "https://github.com/htmlgus/cajunewlp"
         },
         {
           title: "Search Address",
           type: "HTML",
           text: "Projeto que consulta o endereço automaticamente a partir do CEP informado pelo usuário.",
-          link: "https://github.com/xgustavosz/search_address"
+          link: "https://github.com/htmlgus/search_address"
         }
       ]
     },
@@ -262,19 +262,19 @@ const copy = {
           title: "Elimu Landing",
           type: "TypeScript",
           text: "Landing page focused on clear presentation, modern components and polished visual rhythm.",
-          link: "https://github.com/xgustavosz/elimu-landing"
+          link: "https://github.com/htmlgus/elimu-landing"
         },
         {
           title: "Caju Landing Page",
           type: "TypeScript",
           text: "Responsive landing page experiment exploring front-end structure and visual refinement.",
-          link: "https://github.com/xgustavosz/cajunewlp"
+          link: "https://github.com/htmlgus/cajunewlp"
         },
         {
           title: "Search Address",
           type: "HTML",
           text: "Project that automatically fetches an address after the user enters a ZIP code.",
-          link: "https://github.com/xgustavosz/search_address"
+          link: "https://github.com/htmlgus/search_address"
         }
       ]
     },
@@ -661,7 +661,7 @@ export default function Home() {
           <a href={profile.github} target="_blank" rel="noreferrer">
             <FaGithub aria-hidden="true" />
             <strong>{t.contact.github}</strong>
-            <span>github.com/xgustavosz</span>
+            <span>github.com/htmlgus</span>
           </a>
         </div>
       </section>
