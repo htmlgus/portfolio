@@ -1,0 +1,680 @@
+"use client";
+
+import {
+  ArrowDown,
+  ArrowUp,
+  BriefcaseBusiness,
+  Code2,
+  ExternalLink,
+  GitBranch,
+  Globe2,
+  GraduationCap,
+  Laptop,
+  MapPin,
+  Menu,
+  Palette,
+  PenTool,
+  Send,
+  Server,
+  Sparkles,
+  UserRound,
+  X
+} from "lucide-react";
+import type { FormEvent } from "react";
+import { useState } from "react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
+
+type Locale = "pt" | "en";
+
+const profile = {
+  email: "xgusta.dev@gmail.com",
+  location: "Pelotas, RS - Brasil",
+  github: "https://github.com/xgustavosz",
+  linkedin: "https://www.linkedin.com/in/xgustavosz/",
+  website: "https://gsdev-portfolio.vercel.app/",
+  company: "Brainny Smart Solutions",
+  education: "UniCesumar"
+};
+
+const copy = {
+  pt: {
+    nav: {
+      home: "Início",
+      about: "Sobre",
+      resume: "Resumo",
+      work: "Portfolio",
+      services: "Serviços",
+      contact: "Contato"
+    },
+    hero: {
+      kicker: "Portfolio",
+      name: "Gustavo Silva",
+      roles: ["Desenvolvedor Web", "Front-end Developer"],
+      primary: "Saiba Mais",
+      secondary: "Ver Projetos"
+    },
+    about: {
+      kicker: "Sobre",
+      title: "Vou contar um pouco sobre meu trabalho...",
+      lead:
+        "Desenvolvedor Web com mais de 4 anos de experiência, especializado na criação de interfaces modernas, responsivas e performáticas.",
+      profileTitle: "Perfil",
+      profileText:
+        "Trabalho principalmente com React, Next.js, JavaScript, TypeScript, Git/GitHub, GraphQL, TailwindCSS e Atomic Design, buscando código limpo e experiências sem bugs.",
+      facts: [
+        ["Nome", "Gustavo Silva"],
+        ["Cargo", "Desenvolvedor Web / Front-end Developer"],
+        ["Experiência", "Mais de 4 anos"],
+        ["Empresa", profile.company],
+        ["Formação", profile.education],
+        ["Localização", profile.location],
+        ["Website", profile.website]
+      ],
+      skillsTitle: "Skills",
+      skillsLead: "Minhas especialidades"
+    },
+    resume: {
+      kicker: "Resumo",
+      title: "Minhas qualificações",
+      lead: "Um pouco sobre minha trajetória no desenvolvimento de produtos digitais",
+      sections: [
+        {
+          title: "Experiência Profissional",
+          items: [
+            {
+              role: "Desenvolvedor Web",
+              period: "Atual",
+              place: profile.company,
+              text:
+                "Criação de interfaces modernas e performáticas, com foco em React, Next.js, TypeScript, responsividade e boa experiência de uso."
+            },
+            {
+              role: "Front-end Developer",
+              period: "3 anos de prática",
+              place: "Projetos próprios e estudos contínuos",
+              text:
+                "Desenvolvimento de projetos públicos e landing pages em TypeScript, JavaScript, TailwindCSS e padrões de componentes reutilizáveis."
+            }
+          ]
+        },
+        {
+          title: "Formação",
+          items: [
+            {
+              role: "Formação acadêmica",
+              period: "Perfil público",
+              place: profile.education,
+              text:
+                "Base acadêmica em tecnologia, complementada por prática constante em desenvolvimento web, interfaces e ferramentas modernas de front-end."
+            }
+          ]
+        }
+      ]
+    },
+    tech: {
+      kicker: "Skills",
+      title: "Tecnologias que uso para tirar ideias do papel"
+    },
+    work: {
+      kicker: "Portfolio",
+      title: "Alguns projetos que posso apresentar",
+      lead: "Projetos públicos recentes e estudos disponíveis no GitHub.",
+      items: [
+        {
+          title: "Elimu Landing",
+          type: "TypeScript",
+          text: "Landing page construída com foco em apresentação clara, componentes modernos e boa leitura visual.",
+          link: "https://github.com/xgustavosz/elimu-landing"
+        },
+        {
+          title: "Caju Landing Page",
+          type: "TypeScript",
+          text: "Experimento de landing page responsiva, explorando estrutura front-end e polimento visual.",
+          link: "https://github.com/xgustavosz/cajunewlp"
+        },
+        {
+          title: "Search Address",
+          type: "HTML",
+          text: "Projeto que consulta o endereço automaticamente a partir do CEP informado pelo usuário.",
+          link: "https://github.com/xgustavosz/search_address"
+        }
+      ]
+    },
+    services: {
+      kicker: "Serviços",
+      title: "Como posso te ajudar?",
+      lead: "Sites, aplicações web, interfaces e integrações pensadas para pessoas reais.",
+      items: [
+        ["Aplicação Web", "Produtos em React/Next com estrutura escalável, responsiva e performática."],
+        ["Interfaces Modernas", "Componentes visuais claros, consistentes e alinhados com boas práticas de UX."],
+        ["Front-end Escalável", "Código em TypeScript, padrões reutilizáveis, TailwindCSS, GraphQL e Git/GitHub."]
+      ]
+    },
+    stats: [
+      ["44", "Repositórios"],
+      ["4+", "Anos de experiência"],
+      ["500+", "Conexões"],
+      ["100%", "Responsivo"]
+    ],
+    contact: {
+      kicker: "Contato",
+      title: "Vamos construir algo?",
+      lead: "Me conte sobre sua ideia e eu retorno com os próximos passos.",
+      name: "Nome",
+      email: "Email",
+      subject: "Assunto",
+      message: "Mensagem",
+      submit: "Enviar",
+      location: "Localização",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      noEmail:
+        "Não encontrei um e-mail público no LinkedIn/GitHub. Por enquanto, os melhores caminhos de contato são LinkedIn e GitHub.",
+      cta: "Falar no LinkedIn"
+    },
+    footer: "Todos os direitos reservados."
+  },
+  en: {
+    nav: {
+      home: "Home",
+      about: "About",
+      resume: "Resume",
+      work: "Portfolio",
+      services: "Services",
+      contact: "Contact"
+    },
+    hero: {
+      kicker: "Portfolio",
+      name: "Gustavo Silva",
+      roles: ["Web Developer", "Front-end Developer"],
+      primary: "Learn More",
+      secondary: "View Work"
+    },
+    about: {
+      kicker: "About",
+      title: "A little bit about the work I do...",
+      lead:
+        "Web Developer with 4+ years of experience, specialized in building modern, responsive and high-performance interfaces.",
+      profileTitle: "Profile",
+      profileText:
+        "I mainly work with React, Next.js, JavaScript, TypeScript, Git/GitHub, GraphQL, TailwindCSS and Atomic Design, always aiming for clean code and bug-free experiences.",
+      facts: [
+        ["Name", "Gustavo Silva"],
+        ["Role", "Web Developer / Front-end Developer"],
+        ["Experience", "4+ years"],
+        ["Company", profile.company],
+        ["Education", profile.education],
+        ["Location", profile.location],
+        ["Website", profile.website]
+      ],
+      skillsTitle: "Skills",
+      skillsLead: "My specialties"
+    },
+    resume: {
+      kicker: "Resume",
+      title: "My qualifications",
+      lead: "A quick overview of my path building digital products",
+      sections: [
+        {
+          title: "Professional Experience",
+          items: [
+            {
+              role: "Web Developer",
+              period: "Current",
+              place: profile.company,
+              text:
+                "Building modern and high-performance interfaces with React, Next.js, TypeScript, responsiveness and a strong user-experience focus."
+            },
+            {
+              role: "Front-end Developer",
+              period: "3 years of practice",
+              place: "Personal projects and continuous study",
+              text:
+                "Developing public projects and landing pages with TypeScript, JavaScript, TailwindCSS and reusable component patterns."
+            }
+          ]
+        },
+        {
+          title: "Education",
+          items: [
+            {
+              role: "Academic background",
+              period: "Public profile",
+              place: profile.education,
+              text:
+                "Academic foundation in technology, complemented by constant practice in web development, interfaces and modern front-end tooling."
+            }
+          ]
+        }
+      ]
+    },
+    tech: {
+      kicker: "Skills",
+      title: "Technologies I use to bring ideas to life"
+    },
+    work: {
+      kicker: "Portfolio",
+      title: "A few projects I can showcase",
+      lead: "Recent public projects and studies available on GitHub.",
+      items: [
+        {
+          title: "Elimu Landing",
+          type: "TypeScript",
+          text: "Landing page focused on clear presentation, modern components and polished visual rhythm.",
+          link: "https://github.com/xgustavosz/elimu-landing"
+        },
+        {
+          title: "Caju Landing Page",
+          type: "TypeScript",
+          text: "Responsive landing page experiment exploring front-end structure and visual refinement.",
+          link: "https://github.com/xgustavosz/cajunewlp"
+        },
+        {
+          title: "Search Address",
+          type: "HTML",
+          text: "Project that automatically fetches an address after the user enters a ZIP code.",
+          link: "https://github.com/xgustavosz/search_address"
+        }
+      ]
+    },
+    services: {
+      kicker: "Services",
+      title: "How can I help?",
+      lead: "Websites, web apps, interfaces and integrations designed for real people.",
+      items: [
+        ["Web Application", "React/Next products with scalable, responsive and high-performance structure."],
+        ["Modern Interfaces", "Clear, consistent visual components aligned with good UX practices."],
+        ["Scalable Front-end", "TypeScript code, reusable patterns, TailwindCSS, GraphQL and Git/GitHub."]
+      ]
+    },
+    stats: [
+      ["44", "Repositories"],
+      ["4+", "Years experience"],
+      ["500+", "Connections"],
+      ["100%", "Responsive"]
+    ],
+    contact: {
+      kicker: "Contact",
+      title: "Shall we build something?",
+      lead: "Tell me about your idea and I will get back with the next steps.",
+      name: "Name",
+      email: "Email",
+      subject: "Subject",
+      message: "Message",
+      submit: "Send",
+      location: "Location",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      noEmail:
+        "I could not find a public email on LinkedIn/GitHub. For now, the best contact paths are LinkedIn and GitHub.",
+      cta: "Message on LinkedIn"
+    },
+    footer: "All rights reserved."
+  }
+} as const;
+
+const skillBars = [
+  ["React / Next.js", 92],
+  ["JavaScript / TypeScript", 90],
+  ["TailwindCSS", 86],
+  ["Atomic Design", 82],
+  ["GraphQL", 78]
+] as const;
+
+const techItems = [
+  { label: "React", icon: Code2 },
+  { label: "Next.js", icon: Laptop },
+  { label: "TypeScript", icon: Sparkles },
+  { label: "JavaScript", icon: Server },
+  { label: "GraphQL", icon: GitBranch },
+  { label: "TailwindCSS", icon: Palette },
+  { label: "Atomic Design", icon: PenTool },
+  { label: "Git/GitHub", icon: BriefcaseBusiness }
+] as const;
+
+const serviceIcons = [Laptop, Palette, Server] as const;
+
+const navOrder = ["home", "about", "resume", "work", "services", "contact"] as const;
+
+export default function Home() {
+  const [locale, setLocale] = useState<Locale>("pt");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = copy[locale];
+
+  function handleLocaleChange(nextLocale: Locale) {
+    setLocale(nextLocale);
+    document.documentElement.lang = nextLocale === "pt" ? "pt-BR" : "en";
+  }
+
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "");
+    const from = String(formData.get("email") || "");
+    const subject = String(formData.get("subject") || "Portfolio");
+    const message = String(formData.get("message") || "");
+    const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
+  }
+
+  return (
+    <main id="top">
+      <header className="site-header" aria-label="Portfolio navigation">
+        <div className="top-bar">
+          <button
+            className="icon-button menu-button"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+            title={menuOpen ? "Close menu" : "Open menu"}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+
+          <a className="logo-mark" href="#top" aria-label={t.nav.home} title={t.hero.name}>
+            <span className="sr-only">{t.hero.name}</span>
+          </a>
+
+          <div className="language-switch" aria-label="Language selector">
+            <Globe2 aria-hidden="true" />
+            <button
+              type="button"
+              className={locale === "pt" ? "active" : ""}
+              onClick={() => handleLocaleChange("pt")}
+            >
+              PT
+            </button>
+            <button
+              type="button"
+              className={locale === "en" ? "active" : ""}
+              onClick={() => handleLocaleChange("en")}
+            >
+              EN
+            </button>
+          </div>
+        </div>
+
+        <nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Main menu">
+          {navOrder.map((item) => (
+            <a key={item} href={item === "home" ? "#top" : `#${item}`} onClick={() => setMenuOpen(false)}>
+              {t.nav[item]}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-content">
+          <p className="eyebrow">{t.hero.kicker}</p>
+          <h1>{t.hero.name}</h1>
+          <p className="role-line">
+            {t.hero.roles.map((role) => (
+              <span key={role}>{role}</span>
+            ))}
+          </p>
+          <div className="hero-actions">
+            <a className="button button-outline" href="#about">
+              {t.hero.primary}
+              <ArrowDown aria-hidden="true" />
+            </a>
+            <a className="button button-solid" href="#work">
+              {t.hero.secondary}
+              <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-social" aria-label="Social links">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+            <FaGithub aria-hidden="true" />
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <FaLinkedinIn aria-hidden="true" />
+          </a>
+          {profile.email ? (
+            <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+              <SiGmail aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="section section-light" id="about">
+        <div className="section-intro">
+          <p className="eyebrow">{t.about.kicker}</p>
+          <h2>{t.about.title}</h2>
+          <div className="about-lead">
+            <div className="avatar avatar-photo" aria-label={t.hero.name} />
+            <p>{t.about.lead}</p>
+          </div>
+        </div>
+
+        <div className="about-grid">
+          <div>
+            <h3>{t.about.profileTitle}</h3>
+            <p>{t.about.profileText}</p>
+            <ul className="fact-list">
+              {t.about.facts.map(([label, value]) => (
+                <li key={label}>
+                  <strong>{label}:</strong>
+                  <span>{value}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>{t.about.skillsTitle}</h3>
+            <p>{t.about.skillsLead}</p>
+            <div className="skill-list">
+              {skillBars.map(([name, value]) => (
+                <div className="skill" key={name}>
+                  <div className="skill-header">
+                    <strong>{name}</strong>
+                    <span>{value}%</span>
+                  </div>
+                  <div className="skill-track" aria-hidden="true">
+                    <div style={{ width: `${value}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="section-actions">
+          <a className="button button-outline dark" href="#contact">
+            {t.nav.contact}
+            <Send aria-hidden="true" />
+          </a>
+          <a className="button button-solid dark" href={profile.website} target="_blank" rel="noreferrer">
+            Website
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section className="section section-mist" id="resume">
+        <div className="section-intro">
+          <p className="eyebrow">{t.resume.kicker}</p>
+          <h2>{t.resume.title}</h2>
+          <p>{t.resume.lead}</p>
+        </div>
+
+        <div className="timeline-layout">
+          {t.resume.sections.map((section) => (
+            <div className="timeline-column" key={section.title}>
+              <h3>{section.title}</h3>
+              <div className="timeline">
+                {section.items.map((item, index) => (
+                  <article className="timeline-item" key={`${item.role}-${item.period}`}>
+                    <div className="timeline-icon" aria-hidden="true">
+                      {index === 0 ? <BriefcaseBusiness /> : <GraduationCap />}
+                    </div>
+                    <div>
+                      <div className="timeline-meta">
+                        <strong>{item.role}</strong>
+                        <span>{item.period}</span>
+                      </div>
+                      <h4>{item.place}</h4>
+                      <p>{item.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-light" id="skills">
+        <div className="section-intro">
+          <p className="eyebrow">{t.tech.kicker}</p>
+          <h2>{t.tech.title}</h2>
+        </div>
+
+        <div className="tech-grid">
+          {techItems.map(({ label, icon: Icon }) => (
+            <article className="tech-card" key={label}>
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-mist" id="work">
+        <div className="section-intro">
+          <p className="eyebrow">{t.work.kicker}</p>
+          <h2>{t.work.title}</h2>
+          <p>{t.work.lead}</p>
+        </div>
+
+        <div className="work-grid">
+          {t.work.items.map((item, index) => (
+            <article className="work-card" key={item.title}>
+              <div className={`work-preview preview-${index + 1}`} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <p className="work-type">{item.type}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <a className="work-link" href={item.link} target="_blank" rel="noreferrer">
+                GitHub
+                <ExternalLink aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-dark" id="services">
+        <div className="section-intro">
+          <p className="eyebrow">{t.services.kicker}</p>
+          <h2>{t.services.title}</h2>
+          <p>{t.services.lead}</p>
+        </div>
+
+        <div className="service-grid">
+          {t.services.items.map(([title, text], index) => {
+            const Icon = serviceIcons[index] ?? Laptop;
+            return (
+              <article className="service-card" key={title}>
+                <Icon aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="stats-band" aria-label="Portfolio numbers">
+        {t.stats.map(([value, label]) => (
+          <div className="stat-item" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="section section-contact" id="contact">
+        <div className="section-intro">
+          <p className="eyebrow">{t.contact.kicker}</p>
+          <h2>{t.contact.title}</h2>
+          <p>{t.contact.lead}</p>
+        </div>
+
+        {profile.email ? (
+          <form className="contact-form" onSubmit={handleContactSubmit}>
+            <label>
+              <span>{t.contact.name}</span>
+              <input name="name" type="text" required />
+            </label>
+            <label>
+              <span>{t.contact.email}</span>
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              <span>{t.contact.subject}</span>
+              <input name="subject" type="text" required />
+            </label>
+            <label className="full">
+              <span>{t.contact.message}</span>
+              <textarea name="message" rows={6} required />
+            </label>
+            <button className="button button-solid submit-button" type="submit">
+              {t.contact.submit}
+              <Send aria-hidden="true" />
+            </button>
+          </form>
+        ) : (
+          <div className="contact-note">
+            <p>{t.contact.noEmail}</p>
+            <a className="button button-solid" href={profile.linkedin} target="_blank" rel="noreferrer">
+              {t.contact.cta}
+              <ExternalLink aria-hidden="true" />
+            </a>
+          </div>
+        )}
+
+        <div className="contact-info">
+          <a href={`https://www.google.com/maps/search/${encodeURIComponent(profile.location)}`} target="_blank" rel="noreferrer">
+            <MapPin aria-hidden="true" />
+            <strong>{t.contact.location}</strong>
+            <span>{profile.location}</span>
+          </a>
+          <a href={`mailto:${profile.email}`}>
+            <SiGmail aria-hidden="true" />
+            <strong>{t.contact.email}</strong>
+            <span>{profile.email}</span>
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            <FaLinkedinIn aria-hidden="true" />
+            <strong>{t.contact.linkedin}</strong>
+            <span>linkedin.com/in/xgustavosz</span>
+          </a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            <FaGithub aria-hidden="true" />
+            <strong>{t.contact.github}</strong>
+            <span>github.com/xgustavosz</span>
+          </a>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div>
+          <UserRound aria-hidden="true" />
+          <span>© {new Date().getFullYear()} {t.hero.name}. {t.footer}</span>
+        </div>
+        <a className="go-top" href="#top" aria-label="Back to top" title="Back to top">
+          <ArrowUp aria-hidden="true" />
+        </a>
+      </footer>
+    </main>
+  );
+}
