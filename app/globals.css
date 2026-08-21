@@ -116,7 +116,7 @@ svg {
   height: 46px;
   place-items: center;
   border-radius: 50%;
-  background: url("/gs-favicon-circular.png") center / contain no-repeat;
+  background: var(--logo-image) center / contain no-repeat;
   transform: translate(-50%, -50%);
   transition: transform 180ms ease;
 }
@@ -215,7 +215,7 @@ svg {
   background:
     linear-gradient(90deg, rgba(0, 43, 51, 0.9), rgba(0, 43, 51, 0.72) 48%, rgba(0, 16, 20, 0.9)),
     linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.52)),
-    url("/header-photo.jpeg") center 46% / cover no-repeat;
+    var(--hero-image) center 46% / cover no-repeat;
 }
 
 .hero::after {
@@ -458,7 +458,7 @@ svg {
 
 .avatar-photo {
   background:
-    url("/profile-photo.jpeg") center / cover no-repeat,
+    var(--profile-image) center / cover no-repeat,
     linear-gradient(135deg, #d8e7eb, #f3f9fa);
 }
 
@@ -1035,7 +1035,7 @@ svg {
     background:
       linear-gradient(90deg, rgba(0, 43, 51, 0.92), rgba(0, 43, 51, 0.76) 54%, rgba(0, 16, 20, 0.92)),
       linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.58)),
-      url("/header-photo.jpeg") 28% center / cover no-repeat;
+      var(--hero-image) 28% center / cover no-repeat;
   }
 
   .hero h1 {

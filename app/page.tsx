@@ -20,7 +20,7 @@ import {
   UserRound,
   X
 } from "lucide-react";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
@@ -32,7 +32,7 @@ const profile = {
   location: "Pelotas, RS - Brasil",
   github: "https://github.com/htmlgus",
   linkedin: "https://www.linkedin.com/in/xgustavosz/",
-  website: "https://gsdev-portfolio.vercel.app/",
+  website: "https://htmlgus.github.io/portfolio/",
   company: "Brainny Smart Solutions",
   education: "UniCesumar"
 };
@@ -337,10 +337,21 @@ const serviceIcons = [Laptop, Palette, Server] as const;
 
 const navOrder = ["home", "about", "resume", "work", "services", "contact"] as const;
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+function assetPath(path: `/${string}`) {
+  return `${basePath}${path}`;
+}
+
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("pt");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = copy[locale];
+  const assetStyles: CSSProperties = {
+    "--logo-image": `url("${assetPath("/gs-favicon-circular.png")}")`,
+    "--hero-image": `url("${assetPath("/header-photo.jpeg")}")`,
+    "--profile-image": `url("${assetPath("/profile-photo.jpeg")}")`
+  } as CSSProperties;
 
   function handleLocaleChange(nextLocale: Locale) {
     setLocale(nextLocale);
@@ -359,7 +370,7 @@ export default function Home() {
   }
 
   return (
-    <main id="top">
+    <main id="top" style={assetStyles}>
       <header className="site-header" aria-label="Portfolio navigation">
         <div className="top-bar">
           <button
