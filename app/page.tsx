@@ -6,6 +6,7 @@ import {
   ArrowUp,
   BriefcaseBusiness,
   Code2,
+  Database,
   ExternalLink,
   GitBranch,
   Globe2,
@@ -14,10 +15,11 @@ import {
   MapPin,
   Menu,
   Palette,
-  PenTool,
+  Phone,
   Send,
   Server,
   Sparkles,
+  Smartphone,
   UserRound,
   X
 } from "lucide-react";
@@ -31,6 +33,8 @@ type FormStatus = "idle" | "sending" | "success" | "error";
 
 const profile = {
   email: "xgusta.dev@gmail.com",
+  phone: "(53) 98107-0940",
+  phoneHref: "tel:+5553981070940",
   location: "Pelotas, RS - Brasil",
   github: "https://github.com/htmlgus",
   linkedin: "https://www.linkedin.com/in/xgustavosz/",
@@ -52,7 +56,7 @@ const copy = {
     hero: {
       kicker: "Portfolio",
       name: "Gustavo Silva",
-      roles: ["Desenvolvedor Web", "Front-end Developer"],
+      roles: ["Desenvolvedor Full Stack", "Software Developer"],
       primary: "Saiba Mais",
       secondary: "Ver Projetos"
     },
@@ -60,16 +64,17 @@ const copy = {
       kicker: "Sobre",
       title: "Vou contar um pouco sobre meu trabalho...",
       lead:
-        "Desenvolvedor Web com mais de 4 anos de experiência, especializado na criação de interfaces modernas, responsivas e performáticas.",
+        "Desenvolvedor de Software Full Stack com mais de 4 anos de experiência em aplicações web e mobile, atuando do entendimento das regras de negócio até a entrega de soluções.",
       profileTitle: "Perfil",
       profileText:
-        "Trabalho principalmente com React, Next.js, JavaScript, TypeScript, Git/GitHub, GraphQL, TailwindCSS e Atomic Design, buscando código limpo e experiências sem bugs.",
+        "Trabalho principalmente com TypeScript, React, React Native, Next.js, Node.js, PostgreSQL e GraphQL, mantendo proximidade com times e clientes para construir produtos que gerem resultados reais.",
       facts: [
         ["Nome", "Gustavo Silva"],
-        ["Cargo", "Desenvolvedor Web / Front-end Developer"],
+        ["Cargo", "Desenvolvedor de Software Full Stack"],
         ["Experiência", "Mais de 4 anos"],
         ["Empresa", profile.company],
         ["Formação", profile.education],
+        ["Telefone", profile.phone],
         ["Localização", profile.location],
         ["Website", profile.website]
       ],
@@ -79,24 +84,31 @@ const copy = {
     resume: {
       kicker: "Resumo",
       title: "Minhas qualificações",
-      lead: "Um pouco sobre minha trajetória no desenvolvimento de produtos digitais",
+      lead: "Minha trajetória no desenvolvimento de software full stack, produtos digitais e soluções para clientes",
       sections: [
         {
           title: "Experiência Profissional",
           items: [
             {
-              role: "Desenvolvedor Web",
-              period: "Atual",
+              role: "Desenvolvedor de Software Full Stack Pleno",
+              period: "Agosto 2025 - atual",
               place: profile.company,
               text:
-                "Criação de interfaces modernas e performáticas, com foco em React, Next.js, TypeScript, responsividade e boa experiência de uso."
+                "Desenvolvimento de aplicações web e mobile com TypeScript, React, React Native, Next.js, Node.js, PostgreSQL e GraphQL, participando do entendimento das regras de negócio, entregas, reuniões com clientes, alinhamento de requisitos e sugestão de melhorias."
             },
             {
-              role: "Front-end Developer",
-              period: "3 anos de prática",
-              place: "Projetos próprios e estudos contínuos",
+              role: "Desenvolvedor de Software Full Stack Júnior",
+              period: "Abril 2023 - Julho 2024",
+              place: profile.company,
               text:
-                "Desenvolvimento de projetos públicos e landing pages em TypeScript, JavaScript, TailwindCSS e padrões de componentes reutilizáveis."
+                "Atuação em aplicações web no frontend e backend com TypeScript, React, Next.js e Node.js, incluindo trabalho com PostgreSQL e GraphQL."
+            },
+            {
+              role: "Desenvolvedor de Software Estágio",
+              period: "Outubro 2022 - Março 2023",
+              place: profile.company,
+              text:
+                "Primeira experiência profissional como desenvolvedor full stack, contribuindo em aplicações web com React, Next.js, Node.js, PostgreSQL e GraphQL."
             }
           ]
         },
@@ -104,11 +116,11 @@ const copy = {
           title: "Formação",
           items: [
             {
-              role: "Formação acadêmica",
-              period: "Perfil público",
+              role: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+              period: "Janeiro 2022 - Dezembro 2024",
               place: profile.education,
               text:
-                "Base acadêmica em tecnologia, complementada por prática constante em desenvolvimento web, interfaces e ferramentas modernas de front-end."
+                "Formação concluída, com base acadêmica em tecnologia, desenvolvimento de sistemas e construção de soluções digitais."
             }
           ]
         }
@@ -138,19 +150,13 @@ const copy = {
     services: {
       kicker: "Serviços",
       title: "Como posso te ajudar?",
-      lead: "Sites, aplicações web, interfaces e integrações pensadas para pessoas reais.",
+      lead: "Aplicações web e mobile, interfaces, APIs e integrações pensadas para produtos reais.",
       items: [
         ["Aplicação Web", "Produtos em React/Next com estrutura escalável, responsiva e performática."],
-        ["Interfaces Modernas", "Componentes visuais claros, consistentes e alinhados com boas práticas de UX."],
-        ["Front-end Escalável", "Código em TypeScript, padrões reutilizáveis, TailwindCSS, GraphQL e Git/GitHub."]
+        ["Aplicação Mobile", "Experiências em React Native conectadas a regras de negócio, APIs e fluxos de uso reais."],
+        ["Full Stack", "Frontend e backend com TypeScript, Node.js, PostgreSQL, GraphQL e foco em entrega ponta a ponta."]
       ]
     },
-    stats: [
-      ["44", "Repositórios"],
-      ["4+", "Anos de experiência"],
-      ["500+", "Conexões"],
-      ["100%", "Responsivo"]
-    ],
     contact: {
       kicker: "Contato",
       title: "Vamos construir algo?",
@@ -164,6 +170,7 @@ const copy = {
       success: "Mensagem enviada! Obrigado pelo contato.",
       error: "Não consegui enviar agora. Tente novamente ou mande direto por e-mail.",
       location: "Localização",
+      phone: "Telefone",
       linkedin: "LinkedIn",
       github: "GitHub",
       noEmail:
@@ -184,7 +191,7 @@ const copy = {
     hero: {
       kicker: "Portfolio",
       name: "Gustavo Silva",
-      roles: ["Web Developer", "Front-end Developer"],
+      roles: ["Full Stack Developer", "Software Developer"],
       primary: "Learn More",
       secondary: "View Work"
     },
@@ -192,16 +199,17 @@ const copy = {
       kicker: "About",
       title: "A little bit about the work I do...",
       lead:
-        "Web Developer with 4+ years of experience, specialized in building modern, responsive and high-performance interfaces.",
+        "Full Stack Software Developer with 4+ years of experience in web and mobile applications, working from business-rule discovery through solution delivery.",
       profileTitle: "Profile",
       profileText:
-        "I mainly work with React, Next.js, JavaScript, TypeScript, Git/GitHub, GraphQL, TailwindCSS and Atomic Design, always aiming for clean code and bug-free experiences.",
+        "I mainly work with TypeScript, React, React Native, Next.js, Node.js, PostgreSQL and GraphQL, staying close to teams and clients to build products that create real outcomes.",
       facts: [
         ["Name", "Gustavo Silva"],
-        ["Role", "Web Developer / Front-end Developer"],
+        ["Role", "Full Stack Software Developer"],
         ["Experience", "4+ years"],
         ["Company", profile.company],
         ["Education", profile.education],
+        ["Phone", profile.phone],
         ["Location", profile.location],
         ["Website", profile.website]
       ],
@@ -211,24 +219,31 @@ const copy = {
     resume: {
       kicker: "Resume",
       title: "My qualifications",
-      lead: "A quick overview of my path building digital products",
+      lead: "My path in full stack software development, digital products and client-facing solutions",
       sections: [
         {
           title: "Professional Experience",
           items: [
             {
-              role: "Web Developer",
-              period: "Current",
+              role: "Full Stack Software Developer, Mid-Level",
+              period: "August 2025 - present",
               place: profile.company,
               text:
-                "Building modern and high-performance interfaces with React, Next.js, TypeScript, responsiveness and a strong user-experience focus."
+                "Developing web and mobile applications with TypeScript, React, React Native, Next.js, Node.js, PostgreSQL and GraphQL, contributing to business-rule discovery, delivery, client meetings, requirement alignment and improvement proposals."
             },
             {
-              role: "Front-end Developer",
-              period: "3 years of practice",
-              place: "Personal projects and continuous study",
+              role: "Full Stack Software Developer, Junior",
+              period: "April 2023 - July 2024",
+              place: profile.company,
               text:
-                "Developing public projects and landing pages with TypeScript, JavaScript, TailwindCSS and reusable component patterns."
+                "Worked on web applications across frontend and backend using TypeScript, React, Next.js and Node.js, also working with PostgreSQL and GraphQL."
+            },
+            {
+              role: "Software Developer Intern",
+              period: "October 2022 - March 2023",
+              place: profile.company,
+              text:
+                "First professional development role as a full stack developer, contributing to web applications with React, Next.js, Node.js, PostgreSQL and GraphQL."
             }
           ]
         },
@@ -236,11 +251,11 @@ const copy = {
           title: "Education",
           items: [
             {
-              role: "Academic background",
-              period: "Public profile",
+              role: "Associate Degree in Systems Analysis and Development",
+              period: "January 2022 - December 2024",
               place: profile.education,
               text:
-                "Academic foundation in technology, complemented by constant practice in web development, interfaces and modern front-end tooling."
+                "Completed academic training focused on technology, systems development and building digital solutions."
             }
           ]
         }
@@ -270,19 +285,13 @@ const copy = {
     services: {
       kicker: "Services",
       title: "How can I help?",
-      lead: "Websites, web apps, interfaces and integrations designed for real people.",
+      lead: "Web and mobile applications, interfaces, APIs and integrations designed for real products.",
       items: [
         ["Web Application", "React/Next products with scalable, responsive and high-performance structure."],
-        ["Modern Interfaces", "Clear, consistent visual components aligned with good UX practices."],
-        ["Scalable Front-end", "TypeScript code, reusable patterns, TailwindCSS, GraphQL and Git/GitHub."]
+        ["Mobile Application", "React Native experiences connected to business rules, APIs and real usage flows."],
+        ["Full Stack", "Frontend and backend with TypeScript, Node.js, PostgreSQL, GraphQL and end-to-end delivery focus."]
       ]
     },
-    stats: [
-      ["44", "Repositories"],
-      ["4+", "Years experience"],
-      ["500+", "Connections"],
-      ["100%", "Responsive"]
-    ],
     contact: {
       kicker: "Contact",
       title: "Shall we build something?",
@@ -296,6 +305,7 @@ const copy = {
       success: "Message sent! Thanks for reaching out.",
       error: "I could not send it right now. Please try again or email me directly.",
       location: "Location",
+      phone: "Phone",
       linkedin: "LinkedIn",
       github: "GitHub",
       noEmail:
@@ -307,25 +317,25 @@ const copy = {
 } as const;
 
 const skillBars = [
-  ["React / Next.js", 92],
-  ["JavaScript / TypeScript", 90],
-  ["TailwindCSS", 86],
-  ["Atomic Design", 82],
-  ["GraphQL", 78]
+  ["TypeScript", 92],
+  ["React / Next.js", 90],
+  ["React Native", 84],
+  ["Node.js / GraphQL", 86],
+  ["PostgreSQL", 82]
 ] as const;
 
 const techItems = [
-  { label: "React", icon: Code2 },
-  { label: "Next.js", icon: Laptop },
+  { label: "React / Next.js", icon: Code2 },
   { label: "TypeScript", icon: Sparkles },
-  { label: "JavaScript", icon: Server },
+  { label: "React Native", icon: Smartphone },
+  { label: "Node.js", icon: Server },
+  { label: "PostgreSQL", icon: Database },
   { label: "GraphQL", icon: GitBranch },
   { label: "TailwindCSS", icon: Palette },
-  { label: "Atomic Design", icon: PenTool },
   { label: "Git/GitHub", icon: BriefcaseBusiness }
 ] as const;
 
-const serviceIcons = [Laptop, Palette, Server] as const;
+const serviceIcons = [Laptop, Smartphone, Server] as const;
 
 const navOrder = ["home", "about", "resume", "work", "services", "contact"] as const;
 
@@ -539,14 +549,14 @@ export default function Home() {
         </div>
 
         <div className="timeline-layout">
-          {t.resume.sections.map((section) => (
+          {t.resume.sections.map((section, sectionIndex) => (
             <div className="timeline-column" key={section.title}>
               <h3>{section.title}</h3>
               <div className="timeline">
-                {section.items.map((item, index) => (
+                {section.items.map((item) => (
                   <article className="timeline-item" key={`${item.role}-${item.period}`}>
                     <div className="timeline-icon" aria-hidden="true">
-                      {index === 0 ? <BriefcaseBusiness /> : <GraduationCap />}
+                      {sectionIndex === 0 ? <BriefcaseBusiness /> : <GraduationCap />}
                     </div>
                     <div>
                       <div className="timeline-meta">
@@ -626,15 +636,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="stats-band" aria-label="Portfolio numbers">
-        {t.stats.map(([value, label]) => (
-          <div className="stat-item" key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </section>
-
       <section className="section section-contact" id="contact">
         <div className="section-intro">
           <p className="eyebrow">{t.contact.kicker}</p>
@@ -707,6 +708,11 @@ export default function Home() {
             <SiGmail aria-hidden="true" />
             <strong>{t.contact.email}</strong>
             <span>{profile.email}</span>
+          </a>
+          <a href={profile.phoneHref}>
+            <Phone aria-hidden="true" />
+            <strong>{t.contact.phone}</strong>
+            <span>{profile.phone}</span>
           </a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             <FaLinkedinIn aria-hidden="true" />

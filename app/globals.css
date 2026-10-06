@@ -450,6 +450,7 @@ svg {
   height: 116px;
   border: 7px solid #eef6f7;
   border-radius: 50%;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--ink), var(--cyan-2));
   color: var(--white);
   font-weight: 900;
@@ -742,40 +743,6 @@ svg {
   text-transform: none;
 }
 
-.stats-band {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--cyan-2);
-  color: var(--white);
-}
-
-.stat-item {
-  display: grid;
-  min-height: 164px;
-  place-items: center;
-  align-content: center;
-  gap: 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  text-align: center;
-}
-
-.stat-item:first-child {
-  border-left: 0;
-}
-
-.stat-item strong {
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  line-height: 1;
-}
-
-.stat-item span {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.18rem;
-  text-transform: uppercase;
-}
-
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -874,7 +841,7 @@ svg {
 
 .contact-info {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 28px;
   margin-top: 64px;
   text-align: center;
@@ -958,13 +925,8 @@ svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tech-grid,
-  .stats-band {
+  .tech-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat-item:nth-child(odd) {
-    border-left: 0;
   }
 }
 
@@ -1064,18 +1026,8 @@ svg {
   }
 
   .tech-grid,
-  .stats-band,
   .contact-info,
   .contact-form {
     grid-template-columns: 1fr;
-  }
-
-  .stat-item {
-    border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .stat-item:first-child {
-    border-top: 0;
   }
 }

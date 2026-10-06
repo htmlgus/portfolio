@@ -8,8 +8,9 @@ function assetPath(path: `/${string}`) {
 }
 
 export const metadata: Metadata = {
-  title: "Gustavo Silva | Desenvolvedor Web",
-  description: "Portfolio de Gustavo Silva, Desenvolvedor Web e Front-end Developer.",
+  title: "Gustavo Silva | Desenvolvedor de Software Full Stack",
+  description:
+    "Portfolio de Gustavo Silva, Desenvolvedor de Software Full Stack com experiência em React, React Native, Next.js, Node.js, PostgreSQL e GraphQL.",
   icons: {
     icon: [
       { url: assetPath("/favicon.ico"), sizes: "any" },
