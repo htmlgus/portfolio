@@ -108,7 +108,7 @@ const copy = {
               period: "Outubro 2022 - Março 2023",
               place: profile.company,
               text:
-                "Primeira experiência profissional como desenvolvedor full stack, contribuindo em aplicações web com React, Next.js, Node.js, PostgreSQL e GraphQL."
+                "Atuação no desenvolvimento de aplicações web com React, Next.js, Node.js, PostgreSQL e GraphQL."
             }
           ]
         },
@@ -243,7 +243,7 @@ const copy = {
               period: "October 2022 - March 2023",
               place: profile.company,
               text:
-                "First professional development role as a full stack developer, contributing to web applications with React, Next.js, Node.js, PostgreSQL and GraphQL."
+                "Worked on web application development with React, Next.js, Node.js, PostgreSQL and GraphQL."
             }
           ]
         },
