@@ -27,302 +27,9 @@ import type { CSSProperties, FormEvent } from "react";
 import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
+import { copy, profile, skillBars, type Locale } from "./content";
 
-type Locale = "pt" | "en";
 type FormStatus = "idle" | "sending" | "success" | "error";
-
-const profile = {
-  email: "xgusta.dev@gmail.com",
-  phone: "(53) 98107-0940",
-  phoneHref: "tel:+5553981070940",
-  location: "Pelotas, RS - Brasil",
-  github: "https://github.com/htmlgus",
-  linkedin: "https://www.linkedin.com/in/xgustavosz/",
-  website: "https://htmlgus.github.io/portfolio/",
-  company: "Brainny Smart Solutions",
-  education: "UniCesumar"
-};
-
-const copy = {
-  pt: {
-    nav: {
-      home: "Início",
-      about: "Sobre",
-      resume: "Resumo",
-      work: "Portfolio",
-      services: "Serviços",
-      contact: "Contato"
-    },
-    hero: {
-      kicker: "Portfolio",
-      name: "Gustavo Silva",
-      roles: ["Desenvolvedor Full Stack", "Software Developer"],
-      primary: "Saiba Mais",
-      secondary: "Ver Projetos"
-    },
-    about: {
-      kicker: "Sobre",
-      title: "Vou contar um pouco sobre meu trabalho...",
-      lead:
-        "Desenvolvedor de Software Full Stack com mais de 4 anos de experiência em aplicações web e mobile, atuando do entendimento das regras de negócio até a entrega de soluções.",
-      profileTitle: "Perfil",
-      profileText:
-        "Trabalho principalmente com TypeScript, React, React Native, Next.js, Node.js, PostgreSQL e GraphQL, mantendo proximidade com times e clientes para construir produtos que gerem resultados reais.",
-      facts: [
-        ["Nome", "Gustavo Silva"],
-        ["Cargo", "Desenvolvedor de Software Full Stack"],
-        ["Experiência", "Mais de 4 anos"],
-        ["Empresa", profile.company],
-        ["Formação", profile.education],
-        ["Telefone", profile.phone],
-        ["Localização", profile.location],
-        ["Website", profile.website]
-      ],
-      skillsTitle: "Skills",
-      skillsLead: "Minhas especialidades"
-    },
-    resume: {
-      kicker: "Resumo",
-      title: "Minhas qualificações",
-      lead: "Minha trajetória no desenvolvimento de software full stack, produtos digitais e soluções para clientes",
-      sections: [
-        {
-          title: "Experiência Profissional",
-          items: [
-            {
-              role: "Desenvolvedor de Software Full Stack Pleno",
-              period: "Agosto 2025 - atual",
-              place: profile.company,
-              text:
-                "Desenvolvimento de aplicações web e mobile com TypeScript, React, React Native, Next.js, Node.js, PostgreSQL e GraphQL, participando do entendimento das regras de negócio, entregas, reuniões com clientes, alinhamento de requisitos e sugestão de melhorias."
-            },
-            {
-              role: "Desenvolvedor de Software Full Stack Júnior",
-              period: "Abril 2023 - Julho 2024",
-              place: profile.company,
-              text:
-                "Atuação em aplicações web no frontend e backend com TypeScript, React, Next.js e Node.js, incluindo trabalho com PostgreSQL e GraphQL."
-            },
-            {
-              role: "Desenvolvedor de Software Estágio",
-              period: "Outubro 2022 - Março 2023",
-              place: profile.company,
-              text:
-                "Atuação no desenvolvimento de aplicações web com React, Next.js, Node.js, PostgreSQL e GraphQL."
-            }
-          ]
-        },
-        {
-          title: "Formação",
-          items: [
-            {
-              role: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
-              period: "Janeiro 2022 - Dezembro 2024",
-              place: profile.education,
-              text:
-                "Formação concluída, com base acadêmica em tecnologia, desenvolvimento de sistemas e construção de soluções digitais."
-            }
-          ]
-        }
-      ]
-    },
-    tech: {
-      kicker: "Skills",
-      title: "Tecnologias que uso para tirar ideias do papel"
-    },
-    work: {
-      kicker: "Portfolio",
-      title: "Projeto em destaque",
-      lead: "Uma experiência web publicada para apresentar, vender e acompanhar a restauração de memórias familiares.",
-      items: [
-        {
-          title: "Tempo Restaurado",
-          type: "Aplicação Web",
-          text:
-            "Plataforma para restaurar, colorizar e animar fotos antigas, com apresentação de pacotes, fluxo de envio pelo celular e entrega digital para famílias.",
-          link: "https://tempo-restaurado.vercel.app/",
-          image: "/tempo-restaurado-preview.png",
-          imageAlt: "Tela inicial do projeto Tempo Restaurado",
-          action: "Acessar projeto"
-        }
-      ]
-    },
-    services: {
-      kicker: "Serviços",
-      title: "Como posso te ajudar?",
-      lead: "Aplicações web e mobile, interfaces, APIs e integrações pensadas para produtos reais.",
-      items: [
-        ["Aplicação Web", "Produtos em React/Next com estrutura escalável, responsiva e performática."],
-        ["Aplicação Mobile", "Experiências em React Native conectadas a regras de negócio, APIs e fluxos de uso reais."],
-        ["Full Stack", "Frontend e backend com TypeScript, Node.js, PostgreSQL, GraphQL e foco em entrega ponta a ponta."]
-      ]
-    },
-    contact: {
-      kicker: "Contato",
-      title: "Vamos construir algo?",
-      lead: "Me conte sobre sua ideia e eu retorno com os próximos passos.",
-      name: "Nome",
-      email: "Email",
-      subject: "Assunto",
-      message: "Mensagem",
-      submit: "Enviar",
-      sending: "Enviando...",
-      success: "Mensagem enviada! Obrigado pelo contato.",
-      error: "Não consegui enviar agora. Tente novamente ou mande direto por e-mail.",
-      location: "Localização",
-      phone: "Telefone",
-      linkedin: "LinkedIn",
-      github: "GitHub",
-      noEmail:
-        "Não encontrei um e-mail público no LinkedIn/GitHub. Por enquanto, os melhores caminhos de contato são LinkedIn e GitHub.",
-      cta: "Falar no LinkedIn"
-    },
-    footer: "Todos os direitos reservados."
-  },
-  en: {
-    nav: {
-      home: "Home",
-      about: "About",
-      resume: "Resume",
-      work: "Portfolio",
-      services: "Services",
-      contact: "Contact"
-    },
-    hero: {
-      kicker: "Portfolio",
-      name: "Gustavo Silva",
-      roles: ["Full Stack Developer", "Software Developer"],
-      primary: "Learn More",
-      secondary: "View Work"
-    },
-    about: {
-      kicker: "About",
-      title: "A little bit about the work I do...",
-      lead:
-        "Full Stack Software Developer with 4+ years of experience in web and mobile applications, working from business-rule discovery through solution delivery.",
-      profileTitle: "Profile",
-      profileText:
-        "I mainly work with TypeScript, React, React Native, Next.js, Node.js, PostgreSQL and GraphQL, staying close to teams and clients to build products that create real outcomes.",
-      facts: [
-        ["Name", "Gustavo Silva"],
-        ["Role", "Full Stack Software Developer"],
-        ["Experience", "4+ years"],
-        ["Company", profile.company],
-        ["Education", profile.education],
-        ["Phone", profile.phone],
-        ["Location", profile.location],
-        ["Website", profile.website]
-      ],
-      skillsTitle: "Skills",
-      skillsLead: "My specialties"
-    },
-    resume: {
-      kicker: "Resume",
-      title: "My qualifications",
-      lead: "My path in full stack software development, digital products and client-facing solutions",
-      sections: [
-        {
-          title: "Professional Experience",
-          items: [
-            {
-              role: "Full Stack Software Developer, Mid-Level",
-              period: "August 2025 - present",
-              place: profile.company,
-              text:
-                "Developing web and mobile applications with TypeScript, React, React Native, Next.js, Node.js, PostgreSQL and GraphQL, contributing to business-rule discovery, delivery, client meetings, requirement alignment and improvement proposals."
-            },
-            {
-              role: "Full Stack Software Developer, Junior",
-              period: "April 2023 - July 2024",
-              place: profile.company,
-              text:
-                "Worked on web applications across frontend and backend using TypeScript, React, Next.js and Node.js, also working with PostgreSQL and GraphQL."
-            },
-            {
-              role: "Software Developer Intern",
-              period: "October 2022 - March 2023",
-              place: profile.company,
-              text:
-                "Worked on web application development with React, Next.js, Node.js, PostgreSQL and GraphQL."
-            }
-          ]
-        },
-        {
-          title: "Education",
-          items: [
-            {
-              role: "Associate Degree in Systems Analysis and Development",
-              period: "January 2022 - December 2024",
-              place: profile.education,
-              text:
-                "Completed academic training focused on technology, systems development and building digital solutions."
-            }
-          ]
-        }
-      ]
-    },
-    tech: {
-      kicker: "Skills",
-      title: "Technologies I use to bring ideas to life"
-    },
-    work: {
-      kicker: "Portfolio",
-      title: "Featured project",
-      lead: "A published web experience for presenting, selling and tracking restored family memories.",
-      items: [
-        {
-          title: "Tempo Restaurado",
-          type: "Web Application",
-          text:
-            "A platform for restoring, colorizing and animating old photos, with package presentation, mobile photo submission and digital delivery for families.",
-          link: "https://tempo-restaurado.vercel.app/",
-          image: "/tempo-restaurado-preview.png",
-          imageAlt: "Homepage of the Tempo Restaurado project",
-          action: "Open project"
-        }
-      ]
-    },
-    services: {
-      kicker: "Services",
-      title: "How can I help?",
-      lead: "Web and mobile applications, interfaces, APIs and integrations designed for real products.",
-      items: [
-        ["Web Application", "React/Next products with scalable, responsive and high-performance structure."],
-        ["Mobile Application", "React Native experiences connected to business rules, APIs and real usage flows."],
-        ["Full Stack", "Frontend and backend with TypeScript, Node.js, PostgreSQL, GraphQL and end-to-end delivery focus."]
-      ]
-    },
-    contact: {
-      kicker: "Contact",
-      title: "Shall we build something?",
-      lead: "Tell me about your idea and I will get back with the next steps.",
-      name: "Name",
-      email: "Email",
-      subject: "Subject",
-      message: "Message",
-      submit: "Send",
-      sending: "Sending...",
-      success: "Message sent! Thanks for reaching out.",
-      error: "I could not send it right now. Please try again or email me directly.",
-      location: "Location",
-      phone: "Phone",
-      linkedin: "LinkedIn",
-      github: "GitHub",
-      noEmail:
-        "I could not find a public email on LinkedIn/GitHub. For now, the best contact paths are LinkedIn and GitHub.",
-      cta: "Message on LinkedIn"
-    },
-    footer: "All rights reserved."
-  }
-} as const;
-
-const skillBars = [
-  ["TypeScript", 92],
-  ["React / Next.js", 90],
-  ["React Native", 84],
-  ["Node.js / GraphQL", 86],
-  ["PostgreSQL", 82]
-] as const;
 
 const techItems = [
   { label: "React / Next.js", icon: Code2 },
@@ -331,7 +38,10 @@ const techItems = [
   { label: "Node.js", icon: Server },
   { label: "PostgreSQL", icon: Database },
   { label: "GraphQL", icon: GitBranch },
+  { label: "NestJS", icon: Server },
+  { label: "Expo", icon: Smartphone },
   { label: "TailwindCSS", icon: Palette },
+  { label: "Figma", icon: Palette },
   { label: "Git/GitHub", icon: BriefcaseBusiness }
 ] as const;
 
@@ -600,16 +310,20 @@ export default function Home() {
         <div className="work-grid">
           {t.work.items.map((item) => (
             <article className="work-card" key={item.title}>
-              <div className="work-preview">
-                <Image src={assetPath(item.image)} alt={item.imageAlt} fill sizes="(max-width: 900px) 100vw, 760px" />
-              </div>
+              {item.image ? (
+                <div className="work-preview">
+                  <Image src={assetPath(item.image as `/${string}`)} alt={item.imageAlt} fill sizes="(max-width: 900px) 100vw, 760px" />
+                </div>
+              ) : null}
               <p className="work-type">{item.type}</p>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <a className="work-link" href={item.link} target="_blank" rel="noreferrer">
-                {item.action}
-                <ExternalLink aria-hidden="true" />
-              </a>
+              {item.link ? (
+                <a className="work-link" href={item.link} target="_blank" rel="noreferrer">
+                  {item.action}
+                  <ExternalLink aria-hidden="true" />
+                </a>
+              ) : null}
             </article>
           ))}
         </div>
