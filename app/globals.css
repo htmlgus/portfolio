@@ -935,20 +935,25 @@ svg {
 
 .go-top {
   position: fixed;
-  right: 0;
-  bottom: 0;
+  right: 24px;
+  bottom: 24px;
   display: grid;
-  width: 60px;
-  height: 66px;
+  width: 52px;
+  height: 52px;
   place-items: center;
-  background: var(--cyan-2);
+  border-radius: 50%;
+  background: rgba(0, 118, 140, 0.82);
   color: var(--white);
+  box-shadow: 0 12px 28px rgba(0, 43, 51, 0.22);
+  backdrop-filter: blur(4px);
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .go-top:hover,
 .go-top:focus-visible {
-  background: #000;
+  background: rgba(0, 0, 0, 0.88);
   color: var(--cyan);
+  transform: translateY(-3px);
 }
 
 @media (max-width: 900px) {
