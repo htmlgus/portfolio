@@ -102,7 +102,9 @@ export default function Home() {
         body
       });
 
-      if (!response.ok) {
+      const result = (await response.json().catch(() => null)) as { success?: string | boolean } | null;
+
+      if (!response.ok || (result && String(result.success) !== "true")) {
         throw new Error("Contact request failed");
       }
 
