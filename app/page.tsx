@@ -27,7 +27,7 @@ import type { CSSProperties, FormEvent } from "react";
 import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
-import { copy, profile, skillBars, type Locale } from "./content";
+import { copy, profile, type Locale } from "./content";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -211,12 +211,32 @@ export default function Home() {
             <h3>{t.about.profileTitle}</h3>
             <p>{t.about.profileText}</p>
             <ul className="fact-list">
-              {t.about.facts.map(([label, value]) => (
-                <li key={label}>
-                  <strong>{label}:</strong>
-                  <span>{value}</span>
-                </li>
-              ))}
+              {t.about.facts.map(([label, value]) => {
+                const href =
+                  label === "Telefone" || label === "Phone"
+                    ? profile.phoneHref
+                    : label === "Localização" || label === "Location"
+                      ? `https://www.google.com/maps/search/${encodeURIComponent(profile.location)}`
+                      : label === "Website"
+                        ? profile.website
+                        : null;
+                return (
+                  <li key={label}>
+                    <strong>{label}:</strong>
+                    {href ? (
+                      <a
+                        className="fact-link"
+                        href={href}
+                        {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <span>{value}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -224,15 +244,10 @@ export default function Home() {
             <h3>{t.about.skillsTitle}</h3>
             <p>{t.about.skillsLead}</p>
             <div className="skill-list">
-              {skillBars.map(([name, value]) => (
+              {t.about.skills.map(([name, description]) => (
                 <div className="skill" key={name}>
-                  <div className="skill-header">
-                    <strong>{name}</strong>
-                    <span>{value}%</span>
-                  </div>
-                  <div className="skill-track" aria-hidden="true">
-                    <div style={{ width: `${value}%` }} />
-                  </div>
+                  <strong>{name}</strong>
+                  <span>{description}</span>
                 </div>
               ))}
             </div>

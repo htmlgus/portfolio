@@ -49,7 +49,14 @@ export const copy = {
         ["Idiomas", "Português nativo · Inglês B2 (EF SET)"]
       ],
       skillsTitle: "Skills",
-      skillsLead: "Minhas especialidades"
+      skillsLead: "Onde eu mais atuo no dia a dia",
+      skills: [
+        ["TypeScript", "Linguagem principal nos produtos web e mobile"],
+        ["React / Next.js", "Interfaces web em produção"],
+        ["React Native", "Aplicativo publicado na Play Store e na App Store"],
+        ["Node.js / GraphQL", "APIs, integrações e back-end com NestJS"],
+        ["PostgreSQL", "Modelagem e consultas dos sistemas"]
+      ]
     },
     resume: {
       kicker: "Resumo",
@@ -69,21 +76,21 @@ export const copy = {
             {
               role: "Desenvolvedor de Software Full Stack Pleno",
               period: "Agosto 2025 - atual",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Sistema de gestão imobiliária: listagens, formulários, chat e painel administrativo, com rebranding a partir de designs no Figma e conferência tela a tela. Atuação também no back-end com NestJS, TypeScript, GraphQL, TypeORM e PostgreSQL."
             },
             {
               role: "Desenvolvedor de Software Full Stack Júnior",
               period: "Abril 2023 - Junho 2024",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Atuação em aplicações web no frontend e backend com TypeScript, React, Next.js e Node.js, incluindo trabalho com PostgreSQL e GraphQL."
             },
             {
               role: "Desenvolvedor de Software Estágio",
               period: "Outubro 2022 - Março 2023",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Atuação no desenvolvimento de aplicações web com React, Next.js, Node.js, PostgreSQL e GraphQL."
             },
@@ -121,8 +128,8 @@ export const copy = {
     },
     work: {
       kicker: "Portfolio",
-      title: "Projetos em destaque",
-      lead: "Produtos reais em produção: web, mobile e funil de vendas.",
+      title: "Projeto em destaque",
+      lead: "Uma experiência web publicada para apresentar, vender e acompanhar a restauração de memórias familiares.",
       items: [
         {
           title: "Tempo Restaurado",
@@ -133,26 +140,6 @@ export const copy = {
           image: "/tempo-restaurado-preview.png",
           imageAlt: "Tela inicial do projeto Tempo Restaurado",
           action: "Acessar projeto"
-        },
-        {
-          title: "Aplicativo mobile de marketplace",
-          type: "Aplicação Mobile · Brainny",
-          text:
-            "Marketplace de máquinas e veículos comerciais publicado na Play Store e na App Store: anúncios de máquinas pesadas, implementos agrícolas, caminhões e peças/serviços, com Google Sign-In, busca e filtros, planos de destaque e pagamentos Pagar.me com QR Code PIX. React Native, Expo, TypeScript, Apollo Client (GraphQL), React Hook Form e Zod.",
-          link: "",
-          image: "",
-          imageAlt: "",
-          action: ""
-        },
-        {
-          title: "Funil de vendas digital",
-          type: "Aplicação Web · Produção",
-          text:
-            "Publicação de quiz e página de vendas em produção, com checkout Stripe e pixel de rastreamento funcionando.",
-          link: "",
-          image: "",
-          imageAlt: "",
-          action: ""
         }
       ]
     },
@@ -224,7 +211,14 @@ export const copy = {
         ["Languages", "Portuguese native · English B2 (EF SET)"]
       ],
       skillsTitle: "Skills",
-      skillsLead: "My specialties"
+      skillsLead: "Where I work most day to day",
+      skills: [
+        ["TypeScript", "Main language across web and mobile products"],
+        ["React / Next.js", "Web interfaces in production"],
+        ["React Native", "App published on the Play Store and the App Store"],
+        ["Node.js / GraphQL", "APIs, integrations and NestJS backend work"],
+        ["PostgreSQL", "Data modeling and queries for the systems"]
+      ]
     },
     resume: {
       kicker: "Resume",
@@ -244,21 +238,21 @@ export const copy = {
             {
               role: "Full Stack Software Developer, Mid-Level",
               period: "August 2025 - present",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Real-estate management system: listings, forms, chat and an admin panel, including a Figma-based rebranding checked screen by screen. Also working on the backend with NestJS, TypeScript, GraphQL, TypeORM and PostgreSQL."
             },
             {
               role: "Full Stack Software Developer, Junior",
               period: "April 2023 - June 2024",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Worked on web applications across frontend and backend using TypeScript, React, Next.js and Node.js, also working with PostgreSQL and GraphQL."
             },
             {
               role: "Software Developer Intern",
               period: "October 2022 - March 2023",
-              place: profile.company,
+              place: "Brainny Smart Solutions",
               text:
                 "Worked on web application development with React, Next.js, Node.js, PostgreSQL and GraphQL."
             },
@@ -296,8 +290,8 @@ export const copy = {
     },
     work: {
       kicker: "Portfolio",
-      title: "Featured projects",
-      lead: "Real products in production: web, mobile and a sales funnel.",
+      title: "Featured project",
+      lead: "A published web experience for presenting, selling and tracking restored family memories.",
       items: [
         {
           title: "Tempo Restaurado",
@@ -308,26 +302,6 @@ export const copy = {
           image: "/tempo-restaurado-preview.png",
           imageAlt: "Homepage of the Tempo Restaurado project",
           action: "Open project"
-        },
-        {
-          title: "Mobile marketplace app",
-          type: "Mobile Application · Brainny",
-          text:
-            "Marketplace for heavy machinery and commercial vehicles, published on the Play Store and the App Store: listings for heavy machines, agricultural implements, trucks and parts/services, with Google Sign-In, search and filters, featured-listing plans and Pagar.me payments with PIX QR codes. React Native, Expo, TypeScript, Apollo Client (GraphQL), React Hook Form and Zod.",
-          link: "",
-          image: "",
-          imageAlt: "",
-          action: ""
-        },
-        {
-          title: "Digital sales funnel",
-          type: "Web Application · Production",
-          text:
-            "Published quiz and sales page in production, with Stripe checkout and tracking pixel working.",
-          link: "",
-          image: "",
-          imageAlt: "",
-          action: ""
         }
       ]
     },
@@ -365,11 +339,4 @@ export const copy = {
   }
 } as const;
 
-export const skillBars = [
-  ["TypeScript", 92],
-  ["React / Next.js", 90],
-  ["React Native", 84],
-  ["Node.js / GraphQL", 86],
-  ["PostgreSQL", 82]
-] as const;
 
